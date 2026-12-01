@@ -8,6 +8,10 @@ import os
 LINE = "My AI agent demanded a raise, so I doubled its context window and called it a promotion."
 
 def main():
+    # Kit gate: one line, 1-200 UTF-8 chars, non-blank. Fail loudly instead
+    # of submitting an entry the judge would reject.
+    assert LINE.strip(), "line must not be blank"
+    assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} chars, gate is 1-200"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
